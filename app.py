@@ -349,8 +349,7 @@ def soil_monte_carlo(layers, height, slope_deg, water_depth, best,
         out.append(bishop_fos(sl))
     out = np.array(out)
     return out, float(np.mean(out < 1))
-Interface: rock and soil modes
-This second block goes directly below the first one in the same app.py. It draws the interface, with a mode selector, worksheet tabs, plots and report downloads.
+
 # ---------------------------------------------------------------
 # APP
 # ---------------------------------------------------------------
