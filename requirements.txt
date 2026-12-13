@@ -1,7 +1,8 @@
-streamlit
+streamlit>=1.35
 numpy
 pandas
 matplotlib
 mplstereonet
 openpyxl
 plotly
+python-docx
