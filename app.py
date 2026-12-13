@@ -702,3 +702,24 @@ else:
             text = "\n".join(lines)
             st.text(text)
             report_download("soil_report.txt", text)
+# ===============================================================
+# 3D VIEW AND SITE MAP
+# ===============================================================
+from extras import rock_3d, soil_3d, site_map
+
+st.divider()
+tab_3d, tab_map = st.tabs(["3D view", "Site map"])
+with tab_3d:
+    if mode.startswith("Rock"):
+        rock_3d(face_dip, height, results)
+    elif best is not None:
+        soil_3d(layers, height, slope_deg, water_depth, best)
+    else:
+        st.info("Run a valid soil analysis first.")
+with tab_map:
+    if mode.startswith("Rock"):
+        ok = [r["fos"] for r in results if r["fos"] is not None]
+        fos_now = min(ok) if ok else None
+    else:
+        fos_now = best["fos_bishop"] if best is not None else None
+    site_map(mode, fos_now)
