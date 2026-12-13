@@ -4,3 +4,4 @@ pandas
 matplotlib
 mplstereonet
 openpyxl
+plotly
